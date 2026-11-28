@@ -1,54 +1,30 @@
-# React + TypeScript + Vite
+﻿# Between Us FM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AquiraCraft Product 3 turns an “I Miss You” into a private late-night radio broadcast. A creator writes a memory, a detail they miss, and a dedication. They can add a station bulletin and a plan for the next time they meet. The recipient follows one receiver from sign-on to daybreak and can save a personalized station card as a PNG.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 20.11.1 and npm 10.2.4.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local address printed by Vite. **Listen to a demo** plays a complete example. **Create a broadcast** opens the studio. A creator can return to a draft on the same browser, preview the actual recipient journey, then generate and copy a link.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Build and publish
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```sh
+npm run lint
+npm run build
+npm run preview
 ```
+
+Publish the contents of `dist/` to a static host. The build uses relative asset paths and supports a domain root or a project subdirectory. Create share links from the published address so recipients can reach the site. The demo is available at `#demo` and the studio at `#studio`.
+
+## How delivery works
+
+Each broadcast receives a station ID and frequency. The `#fm=1.` URL fragment carries its gzip-compressed, Base64url-encoded UTF-8 content. Opening the link reconstructs the gift independently of the creator’s browser. Editing a draft and generating another link creates a new broadcast. Anyone with a complete link can read its contents.
+
+The landscape, receiver, downloadable card, and optional Web Audio score are rendered in the browser. Fonts ship with the site. The tuner supports touch, mouse, keyboard, and automatic seeking. Recipients can read every passage with sound off and use their device’s reduced-motion preference.
